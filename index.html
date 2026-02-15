@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia de Cumple de Sofia! 🎂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- CONFETTI CANVAS (overlays everything) -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ========== SCREEN 1: WELCOME ========== -->
+    <section id="screen-welcome" class="screen active">
+        <div class="welcome-container">
+            <div class="birthday-banner">
+                <span class="emoji-bounce">🎂</span>
+                <h1 class="title-glitch">TRIVIA DE<br>CUMPLE DE SOFI</h1>
+                <span class="emoji-bounce delay-1">🎉</span>
+            </div>
+
+            <p class="subtitle">
+                ¿Crees que sabes todo sobre nosotros?<br>
+                <span class="highlight">TAS READY ? .</span>
+            </p>
+
+            <p class="instructions">
+                15 pregunticas tranqui. Sin tiempo. Sin presión.<br>
+                Pero si no contestas bien, te mato. 💀
+            </p>
+
+            <button id="btn-start" class="btn-meme btn-start">
+                ¡DALE! 🚀
+            </button>
+        </div>
+    </section>
+
+    <!-- ========== SCREEN 2: GAME ========== -->
+    <section id="screen-game" class="screen">
+        <div class="game-container">
+            <!-- Top bar: progress + score -->
+            <div class="game-header">
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                    <span id="progress-text" class="progress-text">1 / 15</span>
+                </div>
+                <div class="score-display">
+                    <span class="score-label">Puntos:</span>
+                    <span id="score-value" class="score-value">0</span>
+                    <span class="score-emoji" id="score-emoji">😐</span>
+                </div>
+            </div>
+
+            <!-- Question area -->
+            <div id="question-area" class="question-area">
+                <h2 id="question-number" class="question-number">Pregunta 1</h2>
+                <div id="question-image-container" class="question-image-container hidden">
+                    <img id="question-image" src="" alt="Foto de la pregunta" class="question-image">
+                </div>
+                <p id="question-text" class="question-text"></p>
+            </div>
+
+            <!-- Answer options -->
+            <div id="options-container" class="options-container">
+                <!-- Buttons generated dynamically by JS -->
+            </div>
+
+            <!-- Feedback overlay (shown after answering) -->
+            <div id="feedback-overlay" class="feedback-overlay hidden">
+                <div class="feedback-card">
+                    <img id="feedback-meme" src="" alt="reacción" class="feedback-meme hidden">
+                    <p id="feedback-emoji" class="feedback-emoji"></p>
+                    <p id="feedback-text" class="feedback-text"></p>
+                    <p id="feedback-points" class="feedback-points"></p>
+                    <button id="btn-next" class="btn-meme btn-next">SIGUIENTE ➡️</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SCREEN 3: RESULTS ========== -->
+    <section id="screen-results" class="screen">
+        <div class="results-container">
+            <h1 id="results-title" class="results-title"></h1>
+
+            <div class="results-score-card">
+                <p class="results-label">Sacaste</p>
+                <p id="results-score-number" class="results-score-number">0</p>
+                <p id="results-score-outof" class="results-score-outof">de 0</p>
+            </div>
+
+            <p id="results-message" class="results-message"></p>
+
+            <!-- Hidden love letter (easter egg) -->
+            <div id="love-letter" class="love-letter hidden">
+                <h2 class="love-letter-title">💌 Algo Especial Para Ti...</h2>
+                <p id="love-letter-text" class="love-letter-text"></p>
+            </div>
+
+            <div class="results-buttons">
+                <button id="btn-letter" class="btn-meme btn-letter hidden">
+                    Abrir Tu Sorpresa de Cumple 💌
+                </button>
+                <button id="btn-restart" class="btn-meme btn-restart">
+                    ¿Jugar de Nuevo? 🔄
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts (order matters: data first, then effects, then engine) -->
+    <script src="js/questions.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
